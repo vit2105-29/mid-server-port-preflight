@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "mode": "read_only_no_credentials",
+  "summary": { "total_checks": 3, "open": 1, "refused": 1, "timeout": 1 },
+  "results": [
+    { "host": "app-node-01.example.internal", "port": 443, "status": "OPEN", "likely_reason": "TCP handshake succeeded" },
+    { "host": "app-node-01.example.internal", "port": 5985, "status": "REFUSED", "likely_reason": "Host reachable; service stopped or explicit reject" },
+    { "host": "db-node-01.example.internal", "port": 1433, "status": "TIMEOUT", "likely_reason": "Silent firewall drop, ACL, or routing gap" }
+  ]
+}
