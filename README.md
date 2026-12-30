@@ -27,3 +27,20 @@ except socket.gaierror:
     print(f"DNS_ERR  {host}:{port} -> Hostname did not resolve")
 except OSError as e:
     print(f"UNREACH  {host}:{port} -> {e}")
+```
+
+Usage: python3 check_port.py 10.0.10.11 5985
+
+Docs & Synthetic Samples
+Common Discovery Port Block Reasons
+
+Sample HTML Pre-Flight Report
+
+Sample Input CSV | Sample Output JSON
+
+Need to Check 500+ Hosts at Once?
+The full zero-dependency, credential-free bulk CLI toolkit (infra_preflight_audit.py) reads CSV/JSON inventories, classifies every host/port failure reason, and outputs JSON, CSV, and a static HTML report—no ServiceNow API calls, no MID Server changes, no pip install.
+
+India (UPI / INR — ₹1,299): Get the Toolkit on Topmate
+
+Scope & Caveat: Because this tool runs unauthenticated from the caller's network path without firewall-management access, it reports observed reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
