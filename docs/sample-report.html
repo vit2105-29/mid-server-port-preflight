@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TCP Port Pre-Flight Audit — Sample Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem; color: #1f2937; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    p { color: #4b5563; margin-top: 0; font-size: 0.9rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 820px; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .open { color: #065f46; font-weight: 600; }
+    .refused { color: #92400e; font-weight: 600; }
+    .timeout { color: #991b1b; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>TCP Port Reachability &amp; Block-Reason Report (Synthetic Sample)</h1>
+  <p>Source: mid-server-01.example.internal &bull; Mode: Read-only, zero credentials</p>
+  <table>
+    <tr>
+      <th>Host</th>
+      <th>Port</th>
+      <th>Status</th>
+      <th>Likely Reason</th>
+    </tr>
+    <tr>
+      <td>app-node-01.example.internal</td>
+      <td>443</td>
+      <td class="open">OPEN</td>
+      <td>TCP handshake succeeded</td>
+    </tr>
+    <tr>
+      <td>app-node-01.example.internal</td>
+      <td>5985</td>
+      <td class="refused">REFUSED</td>
+      <td>Host reachable; service stopped or explicit reject</td>
+    </tr>
+    <tr>
+      <td>db-node-01.example.internal</td>
+      <td>1433</td>
+      <td class="timeout">TIMEOUT</td>
+      <td>Silent firewall drop, ACL, or routing gap</td>
+    </tr>
+  </table>
+</body>
+</html>
