@@ -1,0 +1,3 @@
+host,ports
+app-node-01.example.internal,"443,5985"
+db-node-01.example.internal,"1433"
