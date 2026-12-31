@@ -1,38 +1,45 @@
-# mid-server-port-preflight
-# MID Server & Discovery TCP Port Pre-Flight Notes
+# MID Server & Discovery TCP Port Pre-Flight Check
 
-Stop burning 40-minute ServiceNow ITOM Discovery windows on silent firewall drops.
+Stop burning 40-minute ServiceNow ITOM Discovery windows on silent firewall drops. When Discovery fails with a generic timeout, this repo helps you separate a **firewall drop (`TIMEOUT`)** from a **closed listener (`REFUSED`)** before raising tickets.
 
-When a Discovery run fails with a generic timeout, you're left guessing whether a firewall dropped the SYN packet, DNS pointed to a stale IP, or the target service simply wasn't listening.
-
-**Star this repo before your next change window** so you have the port cheat sheet and single-host snippet handy.
+> **Free vs. Paid (At a Glance):**
+> * **Free (in this repo):** `check_port.py` checks **one host and one TCP port**, printing a single result line.
+> * **Paid (₹599 on Topmate):** The full bulk CLI toolkit (`infra_preflight_audit.py`) scans CSV/JSON inventories of hundreds of hosts and generates **HTML, CSV, and JSON reports**.
 
 ---
 
-## Free 15-Line Single-Host Check (No `pip` Required)
-Run this from your MID Server or jump host to separate a **firewall drop (`TIMEOUT`)** from a **closed listener (`REFUSED`)** in seconds:
+## Quick Start: Free Single-Host Check
 
-```python
-import socket, sys
+* **Requirement:** Python 3 must be installed on the machine running the check (no `pip install` or credentials needed).
+* **Protocol scope:** Checks **TCP only**. UDP-based Discovery protocols (such as **SNMP** on UDP 161) are not covered by this script.
 
-host, port = sys.argv[1], int(sys.argv[2])
-try:
-    with socket.create_connection((host, port), timeout=3):
-        print(f"OPEN     {host}:{port} -> Handshake succeeded")
-except ConnectionRefusedError:
-    print(f"REFUSED  {host}:{port} -> Host reachable, service down or explicit reject")
-except socket.timeout:
-    print(f"TIMEOUT  {host}:{port} -> Likely silent firewall drop / ACL / routing gap")
-except socket.gaierror:
-    print(f"DNS_ERR  {host}:{port} -> Hostname did not resolve")
-except OSError as e:
-    print(f"UNREACH  {host}:{port} -> {e}")
+Run the included script from your MID Server or jump host:
+
+```bash
+python3 check_port.py 10.0.10.11 5985
 ```
-**Usage**: python3 check_port.py 10.0.10.11 5985
 
-**Need to Check 500+ Hosts at Once?**
-The full zero-dependency, credential-free bulk CLI toolkit (infra_preflight_audit.py) reads CSV/JSON inventories, classifies every host/port failure reason, and outputs JSON, CSV, and a static HTML report—no ServiceNow API calls, no MID Server changes, no pip install.
+**Windows MID Server Without Python? (PowerShell Option)**
+Many Windows MID Servers don't have Python installed. You can run the same single-port TCP check directly in PowerShell:
+```bash
+Test-NetConnection 10.0.10.11 -Port 5985
+```
+**What the Output Means**
+>**OPEN** — TCP handshake succeeded. If Discovery still fails, check credentials/permissions.
 
-India (UPI / INR — ₹599): Get the Toolkit on Topmate - https://topmate.io/vit_ag/2489347?utm_source=public_profile&utm_campaign=vit_ag
+>**REFUSED** — Target host is reachable, but the service isn't listening on that port (or explicitly rejected it).
 
-Scope & Caveat: Because this tool runs unauthenticated from the caller's network path without firewall-management access, it reports observed reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
+>**TIMEOUT** — No reply before timeout; likely a silent firewall drop, ACL, or routing gap.
+
+>**DNS_ERR** — Hostname could not be resolved (applies when passing a hostname instead of an IP).
+
+**Paid Bulk Version — Check 500+ Hosts & Export Reports (₹599)**
+If you need to check an entire subnet or inventory list at once, the paid zero-dependency CLI toolkit (infra_preflight_audit.py) reads CSV/JSON host lists, classifies every IP:port failure, and generates static HTML, CSV, and JSON reports—with no ServiceNow API calls, no MID Server changes, and no pip install.
+
+Price: ₹599 (one-time)
+
+Buy on Topmate: Get the Bulk Toolkit (₹599)
+
+Outside India / International buyers: If UPI isn't available in your region, Topmate supports international cards depending on your country—or drop a note via the Topmate page for an alternative payment link.
+
+**Scope & Cavea**t: Because these checks run unauthenticated from the caller's network path without firewall-management access, they report observed TCP reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
