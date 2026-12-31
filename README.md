@@ -1,6 +1,7 @@
 # MID Server & Discovery TCP Port Pre-Flight Check
 
-Stop burning 40-minute ServiceNow ITOM Discovery windows on silent firewall drops. When Discovery fails with a generic timeout, this repo helps you separate a **firewall drop (`TIMEOUT`)** from a **closed listener (`REFUSED`)** before raising tickets.
+A lightweight utility for performing preliminary TCP connectivity checks from a ServiceNow MID Server or jump host before troubleshooting Discovery failures. It helps distinguish successful connections, actively refused connections, and connection timeouts, providing useful diagnostic information before further investigation.
+ 
 
 **100% Free & Open Source (MIT License):** Everything in this repo—including the script, port guide, and sample files—is completely free to use and modify.
 
@@ -21,7 +22,7 @@ python3 check_port.py 10.0.10.11 5985
 **Windows MID Server Without Python? (PowerShell Option)**
 Many Windows MID Servers don't have Python installed. You can run the same single-port TCP check directly in PowerShell:
 ```bash
-_Powershell_
+###Powershell
 Test-NetConnection 10.0.10.11 -Port 5985
 ```
 **What the Output Means**
@@ -29,7 +30,7 @@ Test-NetConnection 10.0.10.11 -Port 5985
 
 >**REFUSED** — Target host is reachable, but the service isn't listening on that port (or explicitly rejected it).
 
->**TIMEOUT** — No reply before timeout; likely a silent firewall drop, ACL, or routing gap.
+>**TIMEOUT** — No reply before timeout; the connection was not established within the configured timeout; possible causes include packet filtering, routing issues, or an unresponsive endpoint.
 
 >**DNS_ERR** — Hostname could not be resolved (applies when passing a hostname instead of an IP).
 
