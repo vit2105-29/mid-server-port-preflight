@@ -1,4 +1,3 @@
-```markdown
 # ServiceNow Discovery & MID Server Port Pre-Flight Checks
 
 When troubleshooting `MID Server Discovery timeout`, `WinRM 5985 blocked`, or `TCP connection refused vs timeout`, separate the symptom before escalating to Network/Security teams.
