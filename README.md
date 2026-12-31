@@ -18,6 +18,7 @@ Run the included script from your MID Server or jump host:
 ```bash
 python3 check_port.py 10.0.10.11 5985
 ```
+![Sample HTML Pre-Flight Report](docs/sample-report.png)
 
 **Windows MID Server Without Python? (PowerShell Option)**
 Many Windows MID Servers don't have Python installed. You can run the same single-port TCP check directly in PowerShell:
