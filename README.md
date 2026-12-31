@@ -33,16 +33,8 @@ Test-NetConnection 10.0.10.11 -Port 5985
 
 >**DNS_ERR** — Hostname could not be resolved (applies when passing a hostname instead of an IP).
 
-**Paid Bulk Version — Check 500+ Hosts & Export Reports (₹599)**
-If you need to check an entire subnet or inventory list at once, the paid zero-dependency CLI toolkit (infra_preflight_audit.py) reads CSV/JSON host lists, classifies every IP:port failure, and generates static HTML, CSV, and JSON reports—with no ServiceNow API calls, no MID Server changes, and no pip install.
 
-Price: ₹599 (one-time)
-
-Buy on Topmate: Get the Bulk Toolkit (₹599)
-
-Outside India / International buyers: If UPI isn't available in your region, Topmate supports international cards depending on your country—or drop a note via the Topmate page for an alternative payment link.
-
-**Scope & Cavea**t: Because these checks run unauthenticated from the caller's network path without firewall-management access, they report observed TCP reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
+**Scope & Caveat**: Because these checks run unauthenticated from the caller's network path without firewall-management access, they report observed TCP reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
 
 License
 Released under the MIT License.
