@@ -19,23 +19,25 @@ python3 check_port.py 10.0.10.11 5985
 ```
 ![Sample HTML Pre-Flight Report](/sample-report.png)
 
-**Windows MID Server Without Python? (PowerShell Option)**
+
+### Windows MID Server Without Python? (PowerShell Option)
+
 Many Windows MID Servers don't have Python installed. You can run the same single-port TCP check directly in PowerShell:
-```bash
-###Powershell
+
+```powershell
 Test-NetConnection 10.0.10.11 -Port 5985
 ```
 **What the Output Means**
 >**OPEN** — TCP handshake succeeded. If Discovery still fails, check credentials/permissions.
 
->**REFUSED** — Target host is reachable, but the service isn't listening on that port (or explicitly rejected it).
+>**REFUSED** — The connection was actively refused by the target or an intervening network device. This may indicate that no service is listening on the specified port or that the connection was explicitly rejected.
 
->**TIMEOUT** — No reply before timeout; the connection was not established within the configured timeout; possible causes include packet filtering, routing issues, or an unresponsive endpoint.
+>**TIMEOUT** — The connection was not established within the configured timeout. Possible causes include packet filtering, routing issues, an unresponsive endpoint, or other network conditions.
 
 >**DNS_ERR** — Hostname could not be resolved (applies when passing a hostname instead of an IP).
 
 
-**Scope & Caveat**: Because these checks run unauthenticated from the caller's network path without firewall-management access, they report observed TCP reachability and likely block reasons—not an authoritative security-policy proof. All samples in this repo are synthetic.
+**Scope & Caveats:** These checks perform unauthenticated TCP connection attempts from the caller's network location. They report observed connectivity outcomes but cannot conclusively identify firewall rules, security policies, or the root cause of a connection failure. All sample data in this repository is synthetic.
 
 License
 Released under the MIT License.
